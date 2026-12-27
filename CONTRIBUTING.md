@@ -85,7 +85,7 @@ Keep the repository safe to publish:
 
 ## Code guidelines
 
-- Keep user-facing text in the desktop UI available in both English and Chinese. English is the default language; Chinese is selected through preferences.
+- Keep user-facing text in the desktop UI available in both English and Chinese. English is the default language; Chinese is selected through preferences. MCP instructions, tool descriptions, and the generated guide must follow the same language setting.
 - Keep Go business errors user-readable and consistent with existing error handling. Internal details belong in logs.
 - Do not add telemetry, analytics, remote calls, or background network access. The MCP service must stay loopback-only.
 - Never add code that moves, overwrites, or deletes a user's original files. Trash and purge operate on workbench records only.

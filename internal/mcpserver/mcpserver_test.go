@@ -27,6 +27,7 @@ type fakeBackend struct {
 	lastPush     PushItemIn
 	guideErr     error
 	listItemsErr error
+	language     string
 }
 
 func (f *fakeBackend) GuideSnapshot() (GuideSnapshot, error) {
@@ -146,6 +147,15 @@ func (f *fakeBackend) PromptExtra() string {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	return f.promptExtra
+}
+
+func (f *fakeBackend) Language() string {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.language == "" {
+		return "zh"
+	}
+	return f.language
 }
 
 type tokenTransport struct {
@@ -706,6 +716,61 @@ func TestMCPRefreshWithNilBackendGuideError(t *testing.T) {
 	// 工具错误不能是协议错误：GetPrompt 返回协议错误属于预期
 	if _, err := session.GetPrompt(ctx, &mcp.GetPromptParams{Name: "workbench_guide_prompt"}); err == nil {
 		t.Fatalf("指南快照失败时 GetPrompt 应报错")
+	}
+}
+
+func TestMCPEnglishPromptsFollowBackendLanguage(t *testing.T) {
+	fake := &fakeBackend{language: "en"}
+	_, port := startTestServer(t, fake, "token-en")
+	session := connectTestClient(t, port, "token-en", "Trae")
+
+	init := session.InitializeResult()
+	if init == nil {
+		t.Fatalf("缺少初始化结果")
+	}
+	if init.ServerInfo == nil || init.ServerInfo.Title != "AI Artifact Workbench" {
+		t.Fatalf("英文模式服务器标题不符：%+v", init.ServerInfo)
+	}
+	for _, want := range []string{"AI Artifact Workbench", "When to push with push_item", "push_item", "move_to_trash", "Default conventions"} {
+		if !strings.Contains(init.Instructions, want) {
+			t.Fatalf("英文初始化说明缺少 %q", want)
+		}
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	tools, err := session.ListTools(ctx, &mcp.ListToolsParams{})
+	if err != nil {
+		t.Fatalf("列出工具失败：%v", err)
+	}
+	var pushDesc, pushTitle string
+	for _, tool := range tools.Tools {
+		if tool.Name == "push_item" {
+			pushDesc = tool.Description
+			pushTitle = tool.Title
+		}
+	}
+	if pushTitle != "Push or update artifact" || !strings.Contains(pushDesc, "Register or update an artifact") {
+		t.Fatalf("英文工具说明不符：title=%q desc=%q", pushTitle, pushDesc)
+	}
+
+	guideRes, err := session.CallTool(ctx, &mcp.CallToolParams{Name: "workbench_guide"})
+	if err != nil {
+		t.Fatalf("调用英文指南失败：%v", err)
+	}
+	guideText, _ := structuredMap(t, guideRes)["guide"].(string)
+	for _, want := range []string{"Current folder summary", "Current artifact tree", "Copy-ready example"} {
+		if !strings.Contains(guideText, want) {
+			t.Fatalf("英文指南缺少 %q：%s", want, guideText)
+		}
+	}
+
+	promptRes, err := session.GetPrompt(ctx, &mcp.GetPromptParams{Name: "workbench_guide_prompt"})
+	if err != nil {
+		t.Fatalf("读取英文指南提示词失败：%v", err)
+	}
+	if len(promptRes.Messages) == 0 || !strings.Contains(promptRes.Messages[0].Content.(*mcp.TextContent).Text, "Current artifact tree") {
+		t.Fatalf("英文指南提示词内容不符")
 	}
 }
 

@@ -63,3 +63,8 @@ func (b *mcpBackend) StopRunForMcp(in mcpserver.StopRunIn, clientKey string) (mc
 func (b *mcpBackend) PromptExtra() string {
 	return b.svc.mcpPromptExtra()
 }
+
+// Language 返回当前界面语言，用于选择 MCP 提示词与工具说明语言。
+func (b *mcpBackend) Language() string {
+	return b.svc.mcpLanguage()
+}

@@ -69,6 +69,7 @@ type WorkbenchService struct {
 	autoLaunchBase    time.Duration
 	mcpStartErr       error
 	promptExtraCache  atomic.Value
+	languageCache     atomic.Value
 }
 
 // NewWorkbenchService 创建工作台后台服务（需随后调用 Initialize）。
@@ -83,6 +84,7 @@ func NewWorkbenchService(deps Deps) *WorkbenchService {
 		autoLaunchStop: make(chan struct{}),
 	}
 	svc.promptExtraCache.Store("")
+	svc.languageCache.Store("en")
 	return svc
 }
 
@@ -159,6 +161,7 @@ func (s *WorkbenchService) Initialize() error {
 	s.logger = logger
 	s.store = st
 	s.cfg = cfg
+	s.languageCache.Store(config.NormalizeLanguage(cfg.Language))
 	s.dataDir = dataDir
 	s.cred = cred
 	s.token = token
@@ -409,6 +412,7 @@ func (s *WorkbenchService) buildSettingsLocked(promptExtra string) model.Setting
 		TraeGlobalPath:   traePath,
 		CodexConfigPath:  codexPath,
 		AppExePath:       s.appExePath,
+		Language:         config.NormalizeLanguage(s.cfg.Language),
 	}
 }
 
@@ -544,6 +548,9 @@ func (s *WorkbenchService) UpdateSettings(patch model.SettingsPatch) error {
 	if patch.PythonPath != nil {
 		next.PythonPath = strings.TrimSpace(*patch.PythonPath)
 	}
+	if patch.Language != nil {
+		next.Language = config.NormalizeLanguage(*patch.Language)
+	}
 	setter := s.deps.SetAutoStart
 	if setter == nil {
 		setter = syswin.SetAutoStart
@@ -593,6 +600,12 @@ func (s *WorkbenchService) UpdateSettings(patch model.SettingsPatch) error {
 			return fmt.Errorf("保存附加说明失败：%w", err)
 		}
 		s.promptExtraCache.Store(*patch.PromptExtra)
+		if s.mcp != nil {
+			s.mcp.RefreshInstructions()
+		}
+	}
+	if next.Language != old.Language {
+		s.languageCache.Store(next.Language)
 		if s.mcp != nil {
 			s.mcp.RefreshInstructions()
 		}

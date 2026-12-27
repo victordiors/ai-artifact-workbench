@@ -235,6 +235,7 @@ type Settings struct {
 	TraeGlobalPath   string `json:"traeGlobalPath"`
 	CodexConfigPath  string `json:"codexConfigPath"`
 	AppExePath       string `json:"appExePath"`
+	Language         string `json:"language"`
 }
 
 // SettingsPatch 用于仅更新设置中的部分字段。
@@ -246,6 +247,7 @@ type SettingsPatch struct {
 	PromptExtra      *string `json:"promptExtra,omitempty"`
 	ClientProjectDir *string `json:"clientProjectDir,omitempty"`
 	PythonPath       *string `json:"pythonPath,omitempty"`
+	Language         *string `json:"language,omitempty"`
 }
 
 // Capabilities 描述桌面壳与后台具备的能力。

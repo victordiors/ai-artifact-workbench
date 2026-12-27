@@ -10,6 +10,7 @@ AI Artifact Workbench exposes a local **Model Context Protocol** service so MCP-
 - **Default endpoint:** `http://127.0.0.1:17865/mcp` (the port is configurable in Settings).
 - **Authentication:** `Authorization: Bearer <token>` on every HTTP request.
 - **Tools:** 12 tools plus the `workbench_guide_prompt` prompt.
+- **Language:** server instructions, tool titles/descriptions, the generated guide, and the guide prompt follow the desktop UI language (`English` by default, `简体中文` when selected). New MCP sessions pick up the current language; reconnect the client after switching.
 - **Scope:** the service can read and modify **workbench records**, launch registered artifacts, and stop tasks it tracks. It never deletes, moves, or overwrites files on disk.
 
 The service is enabled by default when the workbench starts. Closing the main window hides it to the system tray and keeps the MCP service running.
@@ -209,7 +210,7 @@ The server also exposes a prompt named `workbench_guide_prompt`. It returns the 
 | Python artifact fails to start | Set the Python interpreter path in **Settings → General**, or use `py -3`/`python` available on `PATH`. |
 | File path reported missing | The file was moved or deleted outside the workbench. Use `update_item` or relocate it in the UI. |
 | Run output is empty after restart | Only live sessions keep output buffers. History records still return status and exit code with `outputAvailable: false`. |
-| Guide or tool descriptions are Chinese | This is expected in 1.0.0. The desktop UI is bilingual; MCP tool descriptions and built-in guidance are currently Chinese. |
+| Guide or tool descriptions are in the wrong language | MCP prompts, tool descriptions, and the guide follow the desktop UI language when a session initializes. Switch the language in **Settings → General**, then reconnect or restart the MCP client session. Existing sessions keep the language they started with. |
 
 ## Limits
 

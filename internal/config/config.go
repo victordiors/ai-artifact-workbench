@@ -17,15 +17,27 @@ type Config struct {
 	OpenAtLogin      bool   `json:"openAtLogin"`
 	ClientProjectDir string `json:"clientProjectDir"`
 	PythonPath       string `json:"pythonPath"`
+	Language         string `json:"language"`
 }
 
-// DefaultConfig 返回默认运行配置：开启 MCP、端口 17865、开启自动备份、关闭开机启动。
+// NormalizeLanguage 返回界面与 MCP 提示词使用的语言：仅支持 en / zh，非法值回退英文。
+func NormalizeLanguage(lang string) string {
+	switch strings.ToLower(strings.TrimSpace(lang)) {
+	case "zh", "zh-cn", "zh_cn":
+		return "zh"
+	default:
+		return "en"
+	}
+}
+
+// DefaultConfig 返回默认运行配置：开启 MCP、端口 17865、开启自动备份、关闭开机启动、默认英文。
 func DefaultConfig() Config {
 	return Config{
 		MCPEnabled: true,
 		MCPHost:    FixedHost,
 		MCPPort:    DefaultPort,
 		AutoBackup: true,
+		Language:   "en",
 	}
 }
 
@@ -37,6 +49,7 @@ func NormalizeConfig(cfg Config) Config {
 	}
 	cfg.PythonPath = strings.TrimSpace(cfg.PythonPath)
 	cfg.ClientProjectDir = strings.TrimSpace(cfg.ClientProjectDir)
+	cfg.Language = NormalizeLanguage(cfg.Language)
 	return cfg
 }
 

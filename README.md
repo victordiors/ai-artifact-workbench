@@ -4,9 +4,9 @@
 
 # AI Artifact Workbench
 
-**Organize, launch, and share your AI-generated artifacts with local MCP agents.**
+**One home for the small tools and artifacts your AI agents keep producing.**
 
-A local-first Windows desktop workbench for EXEs, documents, scripts, and one-line commands.
+A local-first Windows workbench for artifacts from coding agents like **Claude Code** and **Codex**, and general AI agents like **WorkBuddy**, **Qwen Office**, and **OpenClaw** — with a built-in MCP service so the agents themselves can push, find, and launch them.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
@@ -25,66 +25,108 @@ A local-first Windows desktop workbench for EXEs, documents, scripts, and one-li
   <img src="docs/assets/screenshots/en/library-light.webp" alt="AI Artifact Workbench library view with folders, artifact cards, and a running task" width="100%">
 </picture>
 
-## Why another launcher?
+## Why it exists
 
-AI tools now produce a steady stream of executables, reports, spreadsheets, scripts, and dev servers. Those artifacts end up scattered across Downloads, desktops, and project folders. AI Artifact Workbench gives them one home **without taking ownership of your files**.
+AI agents are very good at producing small, useful things: a log parser, a report builder, a release helper, a local preview server, a spreadsheet, a one-off script. The problem is **where those things end up**. They land in different project folders, different chat sessions, and different temporary directories — and after a few days nobody remembers which conversation produced which tool.
 
-- **Nothing is moved or copied.** A file artifact stores its original path. The workbench opens it in place.
-- **One click to run anything.** Double-click a document or EXE to open it with the default app. Run scripts and commands in a built-in console with input, stop, and history.
-- **Your AI agent can use it too.** A local MCP service lets Trae, Codex, and other MCP clients search, register, update, launch, inspect, and stop artifacts on your behalf.
-- **Built for a local machine.** Loopback-only MCP, Windows Credential Manager for the access token, SQLite storage, backups, and no telemetry.
+AI Artifact Workbench was built for two workflows that create this exact kind of clutter.
+
+| Coding agents | General AI agents |
+| --- | --- |
+| **Claude Code · Codex · similar coding terminals** | **WorkBuddy · Qwen Office · OpenClaw · similar agent terminals** |
+| Work is organized by project, but every project grows ad-hoc helpers: build scripts, migration utilities, test data generators, small EXEs. Some of them do not really belong to the repository and get lost when the project ends. | Every conversation can produce several intermediate tools or files. Copying each one into a shared folder, renaming it, and remembering where it came from is slow and easy to get wrong. |
+| **The workbench gives those helpers a permanent shelf.** Register once, keep the repository clean, launch them from one place whenever you need them again. | **The workbench collects the intermediate output.** Let the agent push finished pieces through MCP, then find, tag, and relaunch them later without digging through chat history. |
+
+### Three benefits, one shared library
+
+| For you | For your AI agents | For both |
+| --- | --- | --- |
+| A single searchable library instead of scattered files. Double-click to open or run. Tags, favorites, folders, and a built-in run console. | A local MCP service with 12 tools. Agents can push artifacts when asked, find the right one, launch it, inspect output, and stop tracked runs. | You can launch what an agent pushed. An agent can manage what you registered. Both work on the same records — and **original files never move**. |
+
+The workbench is not a package manager, a cloud drive, or a sandbox. It is the shared front door for the small things you and your agents actually use.
+
+## How it fits together
+
+<img src="docs/assets/workbench-flow.svg" alt="Hand-drawn flow: coding agents and general AI agents produce artifacts, push or register them into AI Artifact Workbench, and both human and AI launch and manage them" width="100%">
+
+1. **Produce.** Claude Code or Codex finishes a helper; WorkBuddy, Qwen Office, or OpenClaw finishes an intermediate tool, report, or file.
+2. **Push or collect.** You drag files in, register a command, or ask the agent to call `push_item`. The workbench stores the path, command, folder, and launch details — never the file itself.
+3. **Launch.** You double-click an artifact; scripts and commands run in the in-app console with input, output, and history.
+4. **Manage together.** An agent can find the same artifact through MCP, launch it, read its tail output, and stop the run. Switch the UI to Chinese and the MCP prompts and tool descriptions switch with it.
+
+## A week with it
+
+- **Monday, coding session.** You ask Codex for a small log-filtering utility. It builds `logscan.exe` inside a project. Instead of leaving it in `dist/`, you ask the agent to push it to *Commerce / Local services*. It is now one searchable entry, and the repository stays clean.
+- **Tuesday, general agent session.** WorkBuddy or Qwen Office produces a reconciliation script, a summary sheet, and a one-off converter in the same conversation. The agent pushes the pieces worth keeping to *Data / Reports*. Nothing is copied by hand.
+- **Wednesday, real work.** You search “reconciliation”, open the sheet, and run the script from the workbench. The run console shows the exit code and output; the original files are still where they were created.
+- **Next week, another agent.** A new MCP session calls `workbench_guide`, finds the same artifacts, and can launch or update them. Your library is the shared memory between you and every agent you use.
 
 ## Screenshots
 
 | Library | Run console |
 | --- | --- |
-| <img src="docs/assets/screenshots/en/library-light.webp" alt="Library view" width="100%"> | <img src="docs/assets/screenshots/en/run-console.webp" alt="Run console with task output and input" width="100%"> |
-| **Artifact details** | **MCP and client setup** |
-| <img src="docs/assets/screenshots/en/artifact-detail.webp" alt="Artifact details drawer" width="100%"> | <img src="docs/assets/screenshots/en/mcp-clients.webp" alt="MCP and client setup" width="100%"> |
+| <img src="docs/assets/screenshots/en/library-light.webp" alt="Library view with folders and artifact cards" width="100%"> | <img src="docs/assets/screenshots/en/run-console.webp" alt="Run console with task output and input" width="100%"> |
+| **Artifact details** | **Search** |
+| <img src="docs/assets/screenshots/en/artifact-detail.webp" alt="Artifact details drawer" width="100%"> | <img src="docs/assets/screenshots/en/search.webp" alt="Search results across the library" width="100%"> |
+| **Edit artifact** | **Activity** |
+| <img src="docs/assets/screenshots/en/item-edit.webp" alt="Edit artifact dialog" width="100%"> | <img src="docs/assets/screenshots/en/activity.webp" alt="Activity log with human and AI operations" width="100%"> |
+| **Trash** | **MCP service** |
+| <img src="docs/assets/screenshots/en/trash.webp" alt="Workbench trash with restore and permanent delete actions" width="100%"> | <img src="docs/assets/screenshots/en/settings-mcp.webp" alt="MCP service settings with port, token, and connection status" width="100%"> |
+| **AI push guidelines** | **Client setup** |
+| <img src="docs/assets/screenshots/en/settings-prompt.webp" alt="AI push guidelines and fixed safety rules" width="100%"> | <img src="docs/assets/screenshots/en/settings-clients.webp" alt="One-click client setup for Trae and Codex" width="100%"> |
+| **Data and backup** | **General settings** |
+| <img src="docs/assets/screenshots/en/settings-data.webp" alt="Backup, import/export, and data directory settings" width="100%"> | <img src="docs/assets/screenshots/en/settings-general.webp" alt="Theme, view, and language settings" width="100%"> |
+
+<p align="center"><em>Dark theme</em><br>
+<img src="docs/assets/screenshots/en/library-dark.webp" alt="Library in the Yemu dark theme" width="86%"></p>
+
+All screenshots use fictional demo data. No real user files or tokens are shown.
 
 ## Features
 
-### Organize
+### One library for everything your agents make
 
 - Multi-level virtual folders with icons, colors, and optional linked project directories.
-- Two artifact kinds: **files** (EXE, documents, PDFs, images, archives, shortcuts, scripts) and **commands**.
+- **Files** (EXE, documents, PDFs, images, archives, shortcuts, scripts) and **commands** in one place.
 - Grid and list views, favorites, tags, type/status filters, sorting, and recursive folder browsing.
-- Search across names, tags, and descriptions, with an optional switch to include command text.
-- Drag files in from Explorer or register several files at once. Only paths are stored.
-- Batch move, tag, favorite, and remove. Restore from the trash or undo the last changes.
-- Missing-path indicators when a registered file has moved or been deleted outside the workbench.
+- Search names, tags, and descriptions, with an optional switch to include command text.
+- Drag files in from Explorer or register several at once. Only paths are stored.
+- Batch move, tag, favorite, and remove. Restore from the trash or undo the last 20 changes.
+- Missing-path badges when a registered file has moved or been deleted outside the workbench.
 
-### Launch
+### Launch and watch
 
 - Open files with their Windows default application, or reveal them in Explorer.
-- Run `.cmd`, `.bat`, `.ps1`, `.py`, `.pyw`, `.vbs`, and `.js` files and custom commands in the app or in a separate window.
+- Run `.cmd`, `.bat`, `.ps1`, `.py`, `.pyw`, `.vbs`, `.js` files and custom commands in the app or in a separate window.
 - In-app console with ANSI colors, UTF-8/GB18030 decoding, standard input, process-tree stop, rerun, and run history.
-- Concurrency control, working directory, environment variables, extra arguments, and optional page URL per artifact.
+- Concurrency control, working directory, environment variables, extra arguments, and an optional page URL per artifact.
 - Auto-launch selected artifacts after startup, each with its own delay.
-- Python interpreter auto-detection, with an optional custom interpreter path in Settings.
+- Python interpreter auto-detection, with an optional custom interpreter path.
 
-### Connect AI
+### MCP that speaks your language
 
-- Local **Streamable HTTP MCP** server at `http://127.0.0.1:17865/mcp` (port configurable).
-- **12 MCP tools** plus a generated guide prompt: `workbench_guide`, `list_directories`, `create_directory`, `list_items`, `get_item`, `push_item`, `update_item`, `move_to_trash`, `restore_from_trash`, `launch_item`, `get_run_status`, `stop_run`.
+- Local **Streamable HTTP MCP** server at `http://127.0.0.1:17865/mcp` (port configurable), plus a stdio bridge (`mcp-bridge.exe`).
+- **12 MCP tools** and a generated guide prompt: `workbench_guide`, `list_directories`, `create_directory`, `list_items`, `get_item`, `push_item`, `update_item`, `move_to_trash`, `restore_from_trash`, `launch_item`, `get_run_status`, `stop_run`.
+- **MCP prompts, tool descriptions, and the generated guide follow the desktop UI language.** English is the default; switch to 简体中文 in Settings and Chinese agents get Chinese prompts on their next session.
 - One-click configuration for **Trae** (global and project) and **Codex**, with automatic backup, section-only merging, and preservation of unrelated settings and comments.
 - Configuration status (`unconfigured`, `needs_sync`, `consistent`), connection tests, and token rotation.
 - Manual HTTP or stdio setup for other clients using `mcp-bridge.exe`, or `AI产物工作台.exe --mcp-stdio`.
 
-### Protect data
+### Data you can recover
 
 - SQLite database in `%LOCALAPPDATA%\ai-artifact-workbench`.
 - Daily automatic backups, manual backups, restore with a pre-restore safety backup, and backup deletion.
 - Move the data directory while keeping the old directory as a backup copy.
 - JSON export and import with preview counts, merge/replace modes, and masked environment values.
-- Activity log, trash with restore, and a 20-step undo history.
+- Activity log with human and AI operations, trash with restore, and a 20-step undo history.
 - **The workbench never moves, overwrites, or deletes your original files.** Trash and purge only affect workbench records.
 
-### Personalize
+### Make it yours
 
 - Three themes: Qingmo (light teal), Wulan (cool blue), and Yemu (dark).
 - English and Simplified Chinese UI. **English is the default.**
 - Reduced transparency for overlays, keyboard shortcuts, and accessible focus handling.
+- Editable AI push conventions: fixed safety rules always apply; your extra conventions are appended to the MCP guide.
 
 ## Quick start
 
@@ -92,9 +134,10 @@ AI tools now produce a steady stream of executables, reports, spreadsheets, scri
 2. Install or unpack it on **Windows 10 or Windows 11 (x64)**. The Microsoft Edge WebView2 Runtime is required; it is already present on current Windows 10/11 systems.
 3. Run `AI产物工作台.exe`. The executable keeps its Chinese filename; the interface opens in English by default.
 4. Add your first artifact:
-   - click **New** to register a file or command, or
-   - drag files from Explorer onto the window.
-5. Optional: open **Settings → Client Access**, choose Trae or Codex, click **Write config**, then **Test connection**.
+   - **From a coding agent:** ask Claude Code or Codex to “push this tool to AI Artifact Workbench” after the MCP client is connected, or drag the finished file into the window.
+   - **From a general AI agent:** connect WorkBuddy, Qwen Office, OpenClaw, or another MCP client, then ask it to push the intermediate tools or files worth keeping.
+   - **By hand:** click **New** to register a file or command.
+5. Open **Settings → Client setup**, choose Trae or Codex, click **Write config**, then **Test connection**.
 
 Closing the main window hides the workbench to the system tray so the local MCP service stays available. Use the tray menu to reopen it, open the data directory, or quit.
 
@@ -103,6 +146,7 @@ Closing the main window hides the workbench to the system tray so the local MCP 
 | Data directory | `%LOCALAPPDATA%\ai-artifact-workbench` |
 | MCP endpoint | `http://127.0.0.1:17865/mcp` |
 | Access token | Windows Credential Manager, target `AI产物工作台/MCP` |
+| MCP prompt language | Follows the desktop UI language (English by default, Chinese when selected) |
 | Background start | `AI产物工作台.exe --background` |
 | Quit a running instance | `AI产物工作台.exe --quit` |
 | Stdio bridge | `mcp-bridge.exe` |
@@ -110,10 +154,10 @@ Closing the main window hides the workbench to the system tray so the local MCP 
 ## How MCP works
 
 ```text
-Trae / Codex / any MCP client
+Claude Code / Codex / WorkBuddy / Qwen Office / OpenClaw
         │  Streamable HTTP (127.0.0.1) or stdio bridge
         ▼
-Local MCP service  ──►  directories, artifacts, runs, guide
+Local MCP service  ──►  folders, artifacts, runs, guide
         │
         ▼
 SQLite + original files and commands on your disk
@@ -123,7 +167,7 @@ The MCP service binds only to `127.0.0.1`, validates the `Host` and `Origin` hea
 
 Typical agent flows:
 
-- “Push this script to the workbench under *Project / Local services*.”
+- “Push this script to the workbench under *Commerce / Local services*.”
 - “Find the order client and launch it.”
 - “Start the local preview server, wait three seconds, and show me the last output.”
 - “Stop the task I started earlier.”
@@ -153,14 +197,14 @@ See [docs/MCP.md](docs/MCP.md) for the full tool reference, client configuration
 
 The Go backend is split into `services/` (Wails-facing API) and `internal/` packages for storage, process execution, MCP, client config, configuration, credentials, logging, and Windows integration. The React frontend talks to the backend through a gateway interface and keeps an in-memory mock gateway for browser-only UI development.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for diagrams, data layout, process lifecycle, and security boundaries.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the technical architecture diagram, data layout, process lifecycle, and security boundaries.
 
 ## Build from source
 
 **Prerequisites:** Windows 10/11 x64, Go 1.26+, Node.js 22+, npm, and Wails v3.2.0 (`wails3`). Optional: Task and NSIS for installer packaging.
 
 ```powershell
-git clone https://github.com/<your-account>/ai-artifact-workbench.git
+git clone https://github.com/victordiors/ai-artifact-workbench.git
 cd ai-artifact-workbench
 
 cd frontend
@@ -192,7 +236,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full development and testing work
 
 - **Version:** 1.0.0.
 - **Platform:** Windows 10/11 x64 only. macOS, Linux, and mobile are not supported.
-- **Language:** the desktop UI supports English and Simplified Chinese, with English as the default. Built-in MCP tool descriptions and guidance are currently written in Chinese.
+- **Language:** the desktop UI and MCP prompts/tool descriptions support English and Simplified Chinese, with English as the default. The generated guide follows the same language setting.
 - **No cloud sync, auto-update, or telemetry.**
 - **Not a sandbox or package manager.** It organizes and launches artifacts; it does not manage their dependencies.
 

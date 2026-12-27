@@ -240,6 +240,7 @@ export function GeneralSettings() {
               <option value="en" data-raw-text="true">English</option>
               <option value="zh">简体中文</option>
             </select>
+            <p className={shared.hint}>同时决定 MCP 提示词、工具说明与使用指南的语言</p>
           </SettingRow>
         </div>
       </section>

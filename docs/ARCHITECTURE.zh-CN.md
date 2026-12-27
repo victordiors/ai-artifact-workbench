@@ -170,7 +170,8 @@ main.go
 - 仅接受回环 `Host`/`Origin`。
 - 会话超时 30 分钟。
 - 口令用 `crypto/rand` 生成，存 Windows 凭据管理器；重新生成时在内存中原子更新。
-- 用户修改附加约定后，服务说明与 `workbench_guide` 会重建。
+- 用户修改附加约定或界面语言后，服务说明、工具说明、`workbench_guide` 与 `workbench_guide_prompt` 会重建。语言保存在 `config.json`，默认英文。
+- MCP 会话使用初始化时的语言；切换语言后重连客户端即可拿到新语言。
 
 `internal/bridge/` 实现 stdio MCP 服务，把 `tools/list`、`tools/call`、`prompts/list`、`prompts/get`、`ping` 转发到本机 HTTP 服务。`cmd/mcp-bridge/main.go` 与 `main.go --mcp-stdio` 共用这套实现。
 

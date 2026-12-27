@@ -42,6 +42,7 @@ let drawerSeq = 0;
 let searchSeq = 0;
 let drawerTriggerEl: HTMLElement | null = null;
 let firstSnapshotApplied = false;
+let languageSynced = false;
 const seenRunStatus = new Map<string, string>();
 
 export function registerFieldDropHandler(targetId: string, handler: (path: string) => void): () => void {
@@ -309,6 +310,14 @@ export const useWorkbenchStore = create<WorkbenchStore>((set, get) => ({
       showSubfolders: state.showSubfolders,
     });
 
+    if (!languageSynced && snap.capabilities.businessBackend && !snap.previewLoading) {
+      languageSynced = true;
+      const preferred = loadPreferences().language;
+      if (snap.settings.language && snap.settings.language !== preferred && activeGateway) {
+        void activeGateway.updateSettings({ language: preferred }).catch(() => undefined);
+      }
+    }
+
     for (const run of newlyFailed) {
       get().pushToast({
         message: `「${run.itemName}」异常退出（代码 1），可查看输出或立即重跑`,
@@ -346,6 +355,9 @@ export const useWorkbenchStore = create<WorkbenchStore>((set, get) => ({
     set({ language });
     savePreferences({ language });
     setI18nLanguage(language);
+    if (activeGateway) {
+      void activeGateway.updateSettings({ language }).catch(() => undefined);
+    }
   },
   setViewMode: (viewMode) => {
     set({ viewMode });
@@ -842,6 +854,7 @@ export function bindGateway(gateway: WorkbenchGateway): () => void {
   firstSnapshotApplied = false;
   seenRunStatus.clear();
   const initial = gateway.getSnapshot();
+  languageSynced = false;
   useWorkbenchStore.getState().applySnapshot(initial);
   useWorkbenchStore.setState({
     activeRunId: useWorkbenchStore.getState().activeRunId && initial.runs.some((r) => r.id === useWorkbenchStore.getState().activeRunId)

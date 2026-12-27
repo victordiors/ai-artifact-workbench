@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strings"
 
+	"ai-artifact-workbench/internal/config"
 	"ai-artifact-workbench/internal/mcpserver"
 	"ai-artifact-workbench/internal/model"
 )
@@ -362,6 +363,14 @@ func (s *WorkbenchService) mcpPromptExtra() string {
 		return v
 	}
 	return ""
+}
+
+// mcpLanguage 返回当前界面语言对应的 MCP 提示词语言（读取缓存，避免构建说明时与设置锁互锁）。
+func (s *WorkbenchService) mcpLanguage() string {
+	if v, ok := s.languageCache.Load().(string); ok {
+		return config.NormalizeLanguage(v)
+	}
+	return "en"
 }
 
 // guideSnapshot 为 MCP 指南工具生成当前目录、条目与最近运行快照。

@@ -487,6 +487,7 @@ export interface Settings {
     "traeGlobalPath": string;
     "codexConfigPath": string;
     "appExePath": string;
+    "language": string;
 }
 
 /**
@@ -500,6 +501,7 @@ export interface SettingsPatch {
     "promptExtra"?: string | null;
     "clientProjectDir"?: string | null;
     "pythonPath"?: string | null;
+    "language"?: string | null;
 }
 
 /**

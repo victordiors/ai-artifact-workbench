@@ -268,6 +268,7 @@ export function createSeedData(now = Date.now()): SeedBundle {
       traeGlobalPath: "",
       codexConfigPath: "",
       appExePath: "",
+      language: "en",
     },
     clients: {
       "trae-global": "consistent",

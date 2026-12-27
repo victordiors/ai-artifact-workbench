@@ -170,7 +170,8 @@ Original user scripts are never modified; temporary wrappers live under `temp-ru
 - Host/Origin checks: loopback only.
 - Session timeout: 30 minutes.
 - Token: generated with `crypto/rand`, stored in Windows Credential Manager, updated atomically in memory on rotation.
-- Server instructions and the `workbench_guide` tool are rebuilt when the user changes prompt extra text.
+- Server instructions, tool descriptions, the `workbench_guide` tool, and `workbench_guide_prompt` are rebuilt when the user changes prompt extra text or the UI language. The language is persisted in `config.json` and defaults to English.
+- MCP sessions receive the language active at initialization; reconnecting the client picks up a later change.
 
 `internal/bridge/` implements a stdio MCP server that forwards `tools/list`, `tools/call`, `prompts/list`, `prompts/get`, and `ping` to the local HTTP service. `cmd/mcp-bridge/main.go` and `main.go --mcp-stdio` share this implementation.
 

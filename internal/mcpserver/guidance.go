@@ -11,7 +11,33 @@ import (
 // MCPVersion 是当前服务版本号。
 const MCPVersion = "1.0.0"
 
-// CoreInstructions 是需求 8.4 固定的核心说明全文。
+// LanguageProvider 是可选接口：实现后 MCP 提示词、工具说明与指南会跟随界面语言切换。
+// 未实现该接口的测试后端默认使用中文，保持既有测试语义。
+type LanguageProvider interface {
+	Language() string
+}
+
+func normalizeLanguage(lang string) string {
+	switch strings.ToLower(strings.TrimSpace(lang)) {
+	case "zh", "zh-cn", "zh_cn":
+		return "zh"
+	default:
+		return "en"
+	}
+}
+
+// BackendLanguage 返回后端声明的提示词语言；未声明时使用中文。
+func BackendLanguage(backend Backend) string {
+	if backend == nil {
+		return "zh"
+	}
+	if provider, ok := backend.(LanguageProvider); ok {
+		return normalizeLanguage(provider.Language())
+	}
+	return "zh"
+}
+
+// CoreInstructions 是中文核心说明全文（保留给既有测试与中文模式）。
 const CoreInstructions = `你连接的是 Windows 桌面软件「AI 产物工作台」的本机服务。
 
 【工作台是什么】
@@ -39,24 +65,73 @@ const CoreInstructions = `你连接的是 Windows 桌面软件「AI 产物工作
 3. 工作台绝不删除电脑上的原文件，也不会永久清空回收站（只有用户本人在界面里手动彻底清理）。永远不要用任何方式删除用户的原始文件。
 4. 所有修改类操作前，确认这是用户的意图；完成推送或修改后，简短用中文告诉用户推到了哪个目录、叫什么名字。`
 
-// DefaultPromptExtra 是需求 8.5 默认附加约定文本。
+// CoreInstructionsEN is the English core instruction text used when the workbench UI language is English.
+const CoreInstructionsEN = `You are connected to the local service of the Windows desktop app "AI Artifact Workbench".
+
+[What this is]
+AI Artifact Workbench is the user's single entry point for the artifacts they use repeatedly: executables, Word/Excel/PPT/PDF documents, scripts, and one-line launch commands. It stores only file paths or command text together with folder membership. Original files stay where they are and are never moved or copied. The user can double-click an artifact in the app to open a file or run a script/command, and can ask you to find and launch artifacts through the tools.
+
+[When to push with push_item — most important]
+1. Call push_item only when the user explicitly asks to "push this to the workbench", "add it to AI Artifact Workbench", "register this artifact/script/command", or similar. Never push every generated file on your own initiative.
+2. Do not push build intermediates, temporary caches, one-off logs, or throwaway drafts. Usually worth registering: a finished EXE tool, a document the user will reopen, a reusable launch script, or a frequently used command.
+3. Use a short, clear name. Prefer the user's own name if they gave one. An icon key and a hex color can be suggested when useful.
+4. Scripts and commands should include a workingDirectory — the directory relative paths resolve from when the artifact runs. If unknown, it can be omitted; the workbench falls back to the folder's linked project directory, then the user profile directory, and reports a warning.
+5. For files, pass an absolute filePath. If you only know a relative path, you must also pass the matching workingDirectory and resolve the absolute path yourself. Do not guess.
+6. For commands, pass the full command text as command (for example "npm run dev" or "python main.py"). Prefer putting the directory in workingDirectory instead of mixing "cd" into the command; keep the original command if the user explicitly wants the "cd" form.
+
+[Finding, inspecting, and launching]
+1. When the user says "launch X from the workbench" or "open the artifact I pushed earlier": use list_directories or list_items first, then get_item to confirm a unique target, then launch_item.
+2. If several artifacts share a name or look similar, list the candidates (name, folder, description) and ask the user to choose. Never guess and launch one directly.
+3. List APIs intentionally omit command text to protect privacy and keep responses compact. Call get_item only when the user asks to see the command or you need to verify launch parameters. Do not paste command text into answers without a reason.
+4. launch_item waits up to 3 seconds by default. A short command that finishes within that window returns its exit code and tail output. A long-running service returns status="running" and a runId. Use get_run_status to inspect tail output and decide whether the service started successfully.
+5. stop_run only stops tasks tracked by the workbench (pass a runId or itemId). It cannot stop arbitrary external processes on the machine.
+
+[Folders and trash boundaries]
+1. create_directory accepts a hierarchy path (for example "Commerce/Deploy scripts") and creates missing parent folders automatically. Use list_directories to inspect the existing tree and place artifacts in a meaningful folder.
+2. move_to_trash moves workbench records or folders to the workbench trash and can be reversed with restore_from_trash. Call it only when the user explicitly asks to delete, remove, or clean up a workbench record.
+3. The workbench never deletes original files on disk and never permanently empties the trash; only the user can purge records in the UI. Never try to delete the user's original files by any means.
+4. Confirm the user's intent before any mutation. After pushing or updating, briefly tell the user which folder the artifact went to and its name. Reply in the user's language.`
+
+// DefaultPromptExtra 是中文默认附加约定文本。
 const DefaultPromptExtra = `默认附加约定：
 - 推送前如果当前已存在同名或同路径记录，push_item 会自动更新而不是重复新建，放心幂等重推。
 - 推命令时顺手给一个贴切的图标与颜色，name 用中文；description 用一两句话说明「这个脚本/工具是干什么的、跑起来之后访问哪个地址或注意什么」。
 - 如果推的是本地 Web 服务，description 里写上默认端口（例如「启动后访问 http://localhost:5173」），方便以后一眼找到。`
 
-// EffectivePromptExtra 返回去掉首尾空白后的附加约定，空则使用默认文本。
-func EffectivePromptExtra(promptExtra string) string {
+// DefaultPromptExtraEN is the English default extra conventions text.
+const DefaultPromptExtraEN = `Default conventions:
+- push_item is idempotent: if an artifact with the same name or path already exists, it updates the existing record instead of creating a duplicate. Re-pushing is safe.
+- For commands, include a fitting icon and color and keep the name short. Use one or two sentences in description to explain what the script/tool does, which address it serves, or anything to watch out for.
+- For local web services, include the default port in description (for example "Open http://localhost:5173 after launch") so it is easy to find later.`
+
+// EffectivePromptExtraFor 返回指定语言下去掉首尾空白的附加约定，空则使用该语言的默认文本。
+func EffectivePromptExtraFor(lang, promptExtra string) string {
 	trimmed := strings.TrimSpace(promptExtra)
-	if trimmed == "" {
+	if trimmed != "" {
+		return trimmed
+	}
+	if normalizeLanguage(lang) == "zh" {
 		return DefaultPromptExtra
 	}
-	return trimmed
+	return DefaultPromptExtraEN
 }
 
-// BuildInstructions 将核心说明与用户附加约定拼成初始化说明。
+// EffectivePromptExtra 返回中文模式下去掉首尾空白的附加约定。
+func EffectivePromptExtra(promptExtra string) string {
+	return EffectivePromptExtraFor("zh", promptExtra)
+}
+
+// BuildInstructionsFor 将核心说明与用户附加约定拼成指定语言的初始化说明。
+func BuildInstructionsFor(lang, promptExtra string) string {
+	if normalizeLanguage(lang) == "zh" {
+		return CoreInstructions + "\n\n【用户附加约定】\n" + EffectivePromptExtraFor("zh", promptExtra)
+	}
+	return CoreInstructionsEN + "\n\n[User conventions]\n" + EffectivePromptExtraFor("en", promptExtra)
+}
+
+// BuildInstructions 返回中文初始化说明（保留给既有调用与测试）。
 func BuildInstructions(promptExtra string) string {
-	return CoreInstructions + "\n\n【用户附加约定】\n" + EffectivePromptExtra(promptExtra)
+	return BuildInstructionsFor("zh", promptExtra)
 }
 
 // DirectorySummaryItem 是目录摘要列表中的一项。
@@ -102,23 +177,40 @@ type GuideSnapshot struct {
 	PromptExtra string
 }
 
-func formatRunTime(ms int64) string {
+func formatRunTime(ms int64, lang string) string {
 	if ms <= 0 {
-		return "未知时间"
+		if normalizeLanguage(lang) == "zh" {
+			return "未知时间"
+		}
+		return "unknown time"
 	}
 	return time.UnixMilli(ms).Format("2006-01-02 15:04")
 }
 
-func statusLabelZh(status string) string {
+func statusLabel(status, lang string) string {
+	if normalizeLanguage(lang) == "zh" {
+		switch status {
+		case model.StatusRunning:
+			return "运行中"
+		case model.StatusExited:
+			return "已退出"
+		case model.StatusStopped:
+			return "已停止"
+		case model.StatusFailed:
+			return "失败"
+		default:
+			return status
+		}
+	}
 	switch status {
 	case model.StatusRunning:
-		return "运行中"
+		return "running"
 	case model.StatusExited:
-		return "已退出"
+		return "exited"
 	case model.StatusStopped:
-		return "已停止"
+		return "stopped"
 	case model.StatusFailed:
-		return "失败"
+		return "failed"
 	default:
 		return status
 	}
@@ -133,27 +225,57 @@ func RenderDirectorySummary(snapshot GuideSnapshot) []DirectorySummaryItem {
 	return result
 }
 
-// RenderGuide 渲染完整 Markdown 使用指南（core + promptExtra + 目录/条目/示例/最近运行）。
-func RenderGuide(snapshot GuideSnapshot, includeTree bool, includeItems bool) string {
+// RenderGuideFor 渲染指定语言的完整 Markdown 使用指南（core + promptExtra + 目录/条目/示例/最近运行）。
+func RenderGuideFor(snapshot GuideSnapshot, includeTree bool, includeItems bool, lang string) string {
+	zh := normalizeLanguage(lang) == "zh"
 	var b strings.Builder
-	b.WriteString(BuildInstructions(snapshot.PromptExtra))
-	b.WriteString("\n\n【当前工作台目录摘要】\n")
-	if len(snapshot.Directories) == 0 {
-		b.WriteString("- 暂无目录，可用 create_directory 创建（例如「电商项目/部署脚本」）。\n")
+	b.WriteString(BuildInstructionsFor(lang, snapshot.PromptExtra))
+
+	if zh {
+		b.WriteString("\n\n【当前工作台目录摘要】\n")
+		if len(snapshot.Directories) == 0 {
+			b.WriteString("- 暂无目录，可用 create_directory 创建（例如「电商项目/部署脚本」）。\n")
+		} else {
+			for _, d := range snapshot.Directories {
+				b.WriteString(fmt.Sprintf("- %s（目录ID：%s，产物数：%d）\n", d.Path, d.ID, d.ItemCount))
+			}
+		}
 	} else {
-		for _, d := range snapshot.Directories {
-			b.WriteString(fmt.Sprintf("- %s（目录ID：%s，产物数：%d）\n", d.Path, d.ID, d.ItemCount))
+		b.WriteString("\n\n[Current folder summary]\n")
+		if len(snapshot.Directories) == 0 {
+			b.WriteString("- No folders yet. Use create_directory to create one (for example \"Commerce/Deploy scripts\").\n")
+		} else {
+			for _, d := range snapshot.Directories {
+				b.WriteString(fmt.Sprintf("- %s (folder ID: %s, artifacts: %d)\n", d.Path, d.ID, d.ItemCount))
+			}
 		}
 	}
+
 	if includeTree && includeItems {
+		rootLabel := "未分类（根级）"
+		if !zh {
+			rootLabel = "Uncategorized (root)"
+		}
 		byFolder := map[string][]GuideItem{}
 		for _, item := range snapshot.Items {
-			byFolder[item.FolderPath] = append(byFolder[item.FolderPath], item)
+			key := item.FolderPath
+			if key == "" {
+				key = rootLabel
+			}
+			byFolder[key] = append(byFolder[key], item)
 		}
-		b.WriteString("\n【当前条目树】\n")
-		if len(snapshot.Items) == 0 {
-			b.WriteString("- 暂无条目。\n")
+		if zh {
+			b.WriteString("\n【当前条目树】\n")
+			if len(snapshot.Items) == 0 {
+				b.WriteString("- 暂无条目。\n")
+			}
 		} else {
+			b.WriteString("\n[Current artifact tree]\n")
+			if len(snapshot.Items) == 0 {
+				b.WriteString("- No artifacts yet.\n")
+			}
+		}
+		if len(snapshot.Items) > 0 {
 			folderPaths := []string{}
 			seen := map[string]bool{}
 			for _, d := range snapshot.Directories {
@@ -162,48 +284,98 @@ func RenderGuide(snapshot GuideSnapshot, includeTree bool, includeItems bool) st
 					folderPaths = append(folderPaths, d.Path)
 				}
 			}
-			if !seen["未分类（根级）"] {
-				folderPaths = append(folderPaths, "未分类（根级）")
+			if !seen[rootLabel] {
+				folderPaths = append(folderPaths, rootLabel)
 			}
 			for _, fp := range folderPaths {
 				items := byFolder[fp]
 				if len(items) == 0 {
 					continue
 				}
-				b.WriteString(fmt.Sprintf("目录「%s」：\n", fp))
+				if zh {
+					b.WriteString(fmt.Sprintf("目录「%s」：\n", fp))
+				} else {
+					b.WriteString(fmt.Sprintf("Folder \"%s\":\n", fp))
+				}
 				for _, it := range items {
 					kindLabel := "文件"
 					if it.Kind == model.KindCommand {
 						kindLabel = "命令"
 					}
-					line := fmt.Sprintf("- 「%s」（编号：%d，ID：%s，类型：%s", it.Name, it.NumericID, it.ID, kindLabel)
-					if len(it.Tags) > 0 {
-						line += "，标签：" + strings.Join(it.Tags, "、")
+					if !zh {
+						kindLabel = "File"
+						if it.Kind == model.KindCommand {
+							kindLabel = "Command"
+						}
 					}
-					line += "）"
-					if strings.TrimSpace(it.Description) != "" {
-						line += "说明：" + it.Description
+					if zh {
+						line := fmt.Sprintf("- 「%s」（编号：%d，ID：%s，类型：%s", it.Name, it.NumericID, it.ID, kindLabel)
+						if len(it.Tags) > 0 {
+							line += "，标签：" + strings.Join(it.Tags, "、")
+						}
+						line += "）"
+						if strings.TrimSpace(it.Description) != "" {
+							line += "说明：" + it.Description
+						}
+						if !it.Exists {
+							line += " ⚠ 文件路径已失效"
+						}
+						b.WriteString(line + "\n")
+					} else {
+						line := fmt.Sprintf("- \"%s\" (number: %d, ID: %s, type: %s", it.Name, it.NumericID, it.ID, kindLabel)
+						if len(it.Tags) > 0 {
+							line += ", tags: " + strings.Join(it.Tags, ", ")
+						}
+						line += ")"
+						if strings.TrimSpace(it.Description) != "" {
+							line += " — " + it.Description
+						}
+						if !it.Exists {
+							line += " ⚠ File path is missing"
+						}
+						b.WriteString(line + "\n")
 					}
-					if !it.Exists {
-						line += " ⚠ 文件路径已失效"
-					}
-					b.WriteString(line + "\n")
 					if len(it.LastRuns) > 0 {
 						runParts := make([]string, 0, len(it.LastRuns))
 						for _, r := range it.LastRuns {
-							part := fmt.Sprintf("%s %s", formatRunTime(r.StartedAt), statusLabelZh(r.Status))
-							if r.ExitCode != nil {
-								part += fmt.Sprintf("（退出码 %d）", *r.ExitCode)
+							if zh {
+								part := fmt.Sprintf("%s %s", formatRunTime(r.StartedAt, lang), statusLabel(r.Status, lang))
+								if r.ExitCode != nil {
+									part += fmt.Sprintf("（退出码 %d）", *r.ExitCode)
+								}
+								runParts = append(runParts, part)
+							} else {
+								part := fmt.Sprintf("%s %s", formatRunTime(r.StartedAt, lang), statusLabel(r.Status, lang))
+								if r.ExitCode != nil {
+									part += fmt.Sprintf(" (exit code %d)", *r.ExitCode)
+								}
+								runParts = append(runParts, part)
 							}
-							runParts = append(runParts, part)
 						}
-						b.WriteString("  最近运行：" + strings.Join(runParts, "；") + "\n")
+						if zh {
+							b.WriteString("  最近运行：" + strings.Join(runParts, "；") + "\n")
+						} else {
+							b.WriteString("  Recent runs: " + strings.Join(runParts, "; ") + "\n")
+						}
 					}
-					b.WriteString(fmt.Sprintf("  可直接粘贴示例：请启动工作台里的「%s」（ID：%s）；查看详情：调用 get_item，参数 {\"id\":\"%s\"}\n", it.Name, it.ID, it.ID))
+					if zh {
+						b.WriteString(fmt.Sprintf("  可直接粘贴示例：请启动工作台里的「%s」（ID：%s）；查看详情：调用 get_item，参数 {\"id\":\"%s\"}\n", it.Name, it.ID, it.ID))
+					} else {
+						b.WriteString(fmt.Sprintf("  Copy-ready example: Launch \"%s\" from the workbench (ID: %s); inspect it by calling get_item with {\"id\":\"%s\"}\n", it.Name, it.ID, it.ID))
+					}
 				}
 			}
 		}
 	}
-	b.WriteString("\n使用提示：不确定目录或条目时，先调用 workbench_guide 或 list_directories；启动前如出现多个同名候选，请先询问用户选择，不要自行猜测。\n")
+	if zh {
+		b.WriteString("\n使用提示：不确定目录或条目时，先调用 workbench_guide 或 list_directories；启动前如出现多个同名候选，请先询问用户选择，不要自行猜测。\n")
+	} else {
+		b.WriteString("\nTip: If you are unsure about a folder or artifact, call workbench_guide or list_directories first. If several artifacts share a name, ask the user to choose instead of guessing.\n")
+	}
 	return b.String()
+}
+
+// RenderGuide 渲染中文完整指南（保留给既有调用与测试）。
+func RenderGuide(snapshot GuideSnapshot, includeTree bool, includeItems bool) string {
+	return RenderGuideFor(snapshot, includeTree, includeItems, "zh")
 }

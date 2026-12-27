@@ -153,6 +153,8 @@ export interface WorkbenchSettings {
   codexConfigPath?: string;
   /** 当前工作台可执行文件路径。 */
   appExePath?: string;
+  /** 当前界面语言，同时决定 MCP 提示词与工具说明的语言。 */
+  language?: Language;
 }
 
 export interface RunHistoryItem {

@@ -901,6 +901,21 @@ func TestServiceSettingsClientsBackupMigration(t *testing.T) {
 	if env.mcp.PromptExtra() != extra {
 		t.Fatalf("附加说明未保存")
 	}
+	// 界面语言同步到 MCP 提示词语言
+	zhLang := "zh"
+	if err := env.svc.UpdateSettings(model.SettingsPatch{Language: &zhLang}); err != nil {
+		t.Fatalf("切换语言失败：%v", err)
+	}
+	if env.mcp.Language() != "zh" || env.snapshot(t).Settings.Language != "zh" {
+		t.Fatalf("语言设置未同步到 MCP：%q", env.mcp.Language())
+	}
+	enLang := "en"
+	if err := env.svc.UpdateSettings(model.SettingsPatch{Language: &enLang}); err != nil {
+		t.Fatalf("切回英文失败：%v", err)
+	}
+	if env.mcp.Language() != "en" || env.snapshot(t).Settings.Language != "en" {
+		t.Fatalf("切回英文未同步到 MCP：%q", env.mcp.Language())
+	}
 	// 口令
 	oldToken, err := env.svc.GetTokenForDisplay()
 	if err != nil || oldToken == "" {

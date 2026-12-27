@@ -177,6 +177,7 @@ export const EN_OVERRIDES: Record<string, string> = {
   "启动后自动拉起标记为自动运行的产物：界面就绪约 1.5 秒后，按各产物延迟设置依次启动已开启自动运行的项": "Automatically launches artifacts marked for auto-launch about 1.5 seconds after the UI is ready, in order of each artifact's delay setting.",
   "启动后自动拉起标记为自动运行的产物：工作台启动时会按各产物延迟设置拉起开启自动运行的项（当前预览不执行）": "Automatically launches artifacts marked for auto-launch on startup according to each delay setting (not executed in preview).",
   "用于运行 Python 脚本产物；留空时自动探测本机 Python 解释器": "Used to run Python script artifacts. Leave empty to auto-detect the local Python interpreter.",
+  "同时决定 MCP 提示词、工具说明与使用指南的语言": "Also controls the language of MCP prompts, tool descriptions, and the generated guide.",
   "已保存 Python 解释器路径。": "Python interpreter path saved.",
   "已清空 Python 路径，将自动探测本机解释器。": "Python path cleared; the local interpreter will be auto-detected.",
   "保存 Python 解释器路径失败，请稍后重试。": "Failed to save the Python interpreter path. Please try again later.",
