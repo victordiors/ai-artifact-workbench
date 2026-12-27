@@ -1,0 +1,38 @@
+# 依赖与构建产物
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+coverage/
+bin/
+dist/
+.task/
+.wails/
+*.syso
+wails_windows_*.syso
+build/ios/xcode/wails-path.env
+
+# 本地内部资料
+.trae/
+.backup/
+.testdata/
+.screenshots/
+ds/
+ux-audit-assets/
+/AI产物工作台-体验审核与优化方案.html
+
+# 本地数据、日志与凭据
+.env
+.env.*
+*.local
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# 系统与 IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

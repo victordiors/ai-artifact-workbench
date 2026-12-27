@@ -1,0 +1,69 @@
+.wrap {
+  width: 100%;
+}
+
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 7px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-color);
+  background: var(--bg-input);
+}
+
+.box:focus-within {
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.compact .box {
+  border-color: transparent;
+  padding: 2px 4px;
+  background: transparent;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  padding-left: 8px;
+  border-radius: var(--radius-chip);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 24px;
+  border-radius: var(--radius-chip);
+  color: var(--accent-text);
+}
+
+.remove:hover {
+  background: color-mix(in srgb, var(--accent-text) 14%, transparent);
+}
+
+.input {
+  flex: 1;
+  min-width: 96px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  min-height: 24px;
+  padding: 1px 3px;
+}
+
+.input:focus {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 1px;
+}

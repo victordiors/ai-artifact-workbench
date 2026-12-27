@@ -1,0 +1,17 @@
+{
+	"fixed": {
+		"file_version": "1.0.0",
+		"product_version": "1.0.0"
+	},
+	"info": {
+		"0409": {
+			"FileVersion": "1.0.0",
+			"ProductVersion": "1.0.0",
+			"CompanyName": "AI Artifact Workbench Contributors",
+			"FileDescription": "AI 产物集中管理与启动工作台",
+			"LegalCopyright": "© 2026 AI Artifact Workbench Contributors",
+			"ProductName": "AI产物工作台",
+			"Comments": "集中管理本机 AI 产物与启动命令，并通过本机 MCP 服务接收智能体推送"
+		}
+	}
+}

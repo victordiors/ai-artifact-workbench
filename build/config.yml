@@ -1,0 +1,38 @@
+version: '3'
+
+info:
+  companyName: "AI Artifact Workbench Contributors"
+  productName: "AI产物工作台"
+  productIdentifier: "com.local.ai-artifact-workbench"
+  description: "AI 产物集中管理与启动工作台"
+  copyright: "© 2026 AI Artifact Workbench Contributors"
+  comments: "集中管理本机 AI 产物与启动命令，并通过本机 MCP 服务接收智能体推送"
+  version: "1.0.0"
+
+dev_mode:
+  root_path: .
+  log_level: warn
+  debounce: 1000
+  ignore:
+    dir:
+      - .git
+      - node_modules
+      - frontend
+      - bin
+      - .trae
+    file:
+      - .DS_Store
+      - .gitignore
+      - .gitkeep
+      - "*_test.go"
+    watched_extension:
+      - "*.go"
+    git_ignore: true
+  executes:
+    - cmd: wails3 build DEV=true
+      type: blocking
+    - cmd: wails3 task common:dev:frontend
+      type: background
+    - cmd: wails3 task run
+      type: primary
+      exit_policy: shutdown

@@ -1,0 +1,191 @@
+.panel {
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.collapsedBar {
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-elevated);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.collapsedLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.summaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.summaryBtn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summaryBtn:hover {
+  background: var(--bg-subtle);
+}
+
+.playIcon {
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.failedHint {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--radius-chip);
+  background: var(--danger-surface);
+  color: var(--danger-text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.failedHint:hover {
+  filter: brightness(0.97);
+}
+
+.separator {
+  flex-shrink: 0;
+  height: 5px;
+  margin-top: -1px;
+  background: var(--border-color);
+  cursor: ns-resize;
+  position: relative;
+  z-index: 3;
+  transition: background-color var(--motion-fast) ease;
+}
+
+.separator:hover,
+.separator:focus-visible {
+  background: var(--accent-text);
+}
+
+.toolbar {
+  flex-shrink: 0;
+  min-height: 40px;
+  height: 40px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.handleIcon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.runName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.runMeta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.switchWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0 4px;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.terminalCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+}
+
+.workDirBar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 14px;
+  font-size: 12px;
+  color: var(--terminal-muted);
+  background: var(--terminal-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.workDirPath {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--terminal-muted);
+  font-size: 12px;
+}

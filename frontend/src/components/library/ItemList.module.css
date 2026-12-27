@@ -1,0 +1,140 @@
+.grid {
+  min-width: 860px;
+  position: relative;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-elevated);
+}
+
+.headerRow {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(170px, 24fr) minmax(84px, 10fr) 104px minmax(140px, 18fr) 72px 64px 172px;
+  align-items: center;
+  height: 36px;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.headerCell {
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  text-align: left;
+}
+
+.headerCorner {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  background-color: var(--bg-subtle);
+  border-radius: 12px 0 0 0;
+}
+
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: inherit;
+  padding: 2px 0;
+}
+
+.sortBtn:hover {
+  color: var(--text-primary);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(170px, 24fr) minmax(84px, 10fr) 104px minmax(140px, 18fr) 72px 64px 172px;
+  align-items: center;
+  height: 44px;
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+  color: var(--text-primary);
+  transition: background-color var(--motion-fast) ease;
+}
+
+.row:hover {
+  background-color: var(--bg-subtle);
+}
+
+.rowSelected {
+  background-color: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent-text);
+}
+
+.rowLast {
+  border-bottom: 0;
+}
+
+.cell {
+  padding: 0 12px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.nameCell {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: inherit;
+  font-weight: 500;
+}
+
+.rowText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.muted {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.actionsCell {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 10px;
+  overflow: visible;
+}
+
+.rowActionBtn {
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.rowActionBtn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.runBtn {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.runBtn:hover {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}

@@ -1,0 +1,64 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: 13px;
+}
+
+.oldBox {
+  padding: var(--space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  background: var(--bg-subtle);
+}
+
+.oldPath {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.inlineRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.inlineRow > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.dropZone {
+  padding: var(--space-4) var(--space-3);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.dropZoneActive {
+  border-color: var(--accent-text);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.footerHint {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}

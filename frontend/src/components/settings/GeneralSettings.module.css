@@ -1,0 +1,76 @@
+.themeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.themeCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 10px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  text-align: left;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+
+.themeCard:hover {
+  border-color: var(--border-strong);
+}
+
+.themeCard[aria-pressed="true"] {
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 1px var(--accent-text);
+  background: var(--bg-elevated);
+}
+
+.themePreview {
+  display: flex;
+  height: 64px;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.themeSide {
+  width: 28%;
+  flex-shrink: 0;
+}
+
+.themeCanvas {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.themeCardBlock {
+  height: 26px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.themeAccentBar {
+  height: 5px;
+  width: 52%;
+  border-radius: 3px;
+}
+
+.themeMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.checkMark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-text);
+}

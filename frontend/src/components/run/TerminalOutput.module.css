@@ -1,0 +1,51 @@
+.wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--terminal-bg);
+}
+
+.output {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--terminal-text);
+  user-select: text;
+}
+
+.line {
+  min-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--terminal-muted);
+  font-size: 13px;
+}
+
+.jump {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-2);
+  z-index: 2;
+}
+
+.jump:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  border-color: var(--accent-text);
+}

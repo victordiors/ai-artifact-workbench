@@ -1,0 +1,142 @@
+.card {
+  position: relative;
+  height: 168px;
+  min-width: 196px;
+  width: 100%;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgba(16, 32, 34, 0.03);
+  transition: transform var(--motion-fast) var(--ease-enter), box-shadow var(--motion-fast) ease, border-color var(--motion-fast) ease;
+  user-select: none;
+  cursor: default;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-1);
+  border-color: var(--border-strong);
+}
+
+.card:active {
+  transform: translateY(0);
+}
+
+.cardSelected {
+  box-shadow: 0 0 0 1.5px var(--accent-text) !important;
+  border-color: var(--accent-text);
+}
+
+.cardSelected:hover {
+  box-shadow: 0 0 0 1.5px var(--accent-text), var(--shadow-1) !important;
+}
+
+.cardMissing .name {
+  color: var(--text-secondary);
+}
+
+.topRow {
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.topRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 50px);
+  min-height: 28px;
+}
+
+.name {
+  margin: 8px 0 0;
+  height: 38px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+}
+
+.auxLine {
+  margin-top: 4px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.auxText {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spacer {
+  flex: 1;
+  min-height: 2px;
+}
+
+.bottomRow {
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bottomLeft {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  color: var(--text-secondary);
+}
+
+.bottomActions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.starBtn {
+  color: var(--text-secondary);
+}
+
+.starBtnActive {
+  color: var(--accent-text) !important;
+}
+
+.cmdBadge {
+  min-height: 18px !important;
+  font-size: 12px !important;
+  padding: 0 5px !important;
+  line-height: 18px !important;
+}
+
+.dragging {
+  opacity: 0.55;
+}

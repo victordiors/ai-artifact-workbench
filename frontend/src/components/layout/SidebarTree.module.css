@@ -1,0 +1,374 @@
+.sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-sidebar);
+  color: var(--sidebar-text);
+  border-right: 1px solid var(--sidebar-border);
+  overflow: hidden;
+  user-select: none;
+}
+
+.smartList {
+  padding: 10px 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.smartItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--sidebar-text);
+  font-size: 13px;
+  text-align: left;
+  transition: background-color var(--motion-fast) ease;
+}
+
+.smartItem:hover {
+  background: var(--sidebar-hover);
+}
+
+.smartItemActive {
+  background: var(--sidebar-active) !important;
+  font-weight: 500;
+}
+
+.smartItemActive::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.smartLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smartCount {
+  font-size: 12px;
+  color: var(--sidebar-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.treeSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 6px 14px;
+  margin-top: 2px;
+  border-top: 1px solid var(--sidebar-border);
+}
+
+.treeSectionTitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sidebar-muted);
+  letter-spacing: 0.4px;
+}
+
+.addFolderBtn {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  color: var(--sidebar-muted);
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addFolderBtn:hover {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-text);
+}
+
+.treeScroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 0 8px 8px;
+}
+
+.treeNode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  width: 100%;
+  min-width: 0;
+  padding-right: 6px;
+  border-radius: 7px;
+  color: var(--sidebar-text);
+  font-size: 13px;
+  cursor: default;
+  outline-offset: -2px;
+  transition: background-color var(--motion-fast) ease;
+}
+
+.treeNode:hover {
+  background: var(--sidebar-hover);
+}
+
+.treeNodeCurrent {
+  background: var(--sidebar-active) !important;
+  font-weight: 500;
+}
+
+.treeNodeCurrent::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.treeNodeDropOver {
+  background: rgba(45, 212, 191, 0.22) !important;
+  box-shadow: inset 0 0 0 1.5px #5eead4;
+}
+
+.chevronBtn {
+  width: 18px;
+  height: 22px;
+  min-width: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sidebar-muted);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.chevronBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sidebar-text);
+}
+
+.chevronExpanded {
+  transform: rotate(90deg);
+}
+
+.chevronIcon {
+  transition: transform var(--motion-fast) ease;
+  display: inline-flex;
+}
+
+.nodeIcon {
+  color: var(--sidebar-muted);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.nodeName {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 0 1 auto;
+}
+
+.linkedBadge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--sidebar-muted);
+  opacity: 0.85;
+}
+
+.nodeCount {
+  margin-left: auto;
+  padding-left: 4px;
+  font-size: 12px;
+  color: var(--sidebar-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.nodeHoverActions {
+  position: absolute;
+  right: 5px;
+  display: none;
+  align-items: center;
+  gap: 1px;
+  padding: 1px 2px;
+  border-radius: 6px;
+  background: var(--sidebar-hover);
+}
+
+.treeNodeCurrent .nodeHoverActions {
+  background: var(--sidebar-active);
+}
+
+.treeNode:hover .nodeCount,
+.treeNode:focus-within .nodeCount {
+  opacity: 0;
+}
+
+.treeNode:hover .nodeHoverActions,
+.treeNode:focus-within .nodeHoverActions {
+  display: inline-flex;
+}
+
+.treeMiniBtn {
+  width: 22px;
+  height: 24px;
+  min-width: 22px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sidebar-muted);
+}
+
+.treeMiniBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--sidebar-text);
+}
+
+.bottomBar {
+  flex-shrink: 0;
+  padding: 6px 10px 10px;
+  border-top: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.countPill {
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: rgba(220, 231, 229, 0.12);
+  color: var(--sidebar-text);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.rail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0 8px;
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: visible;
+}
+
+.railBtn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sidebar-muted);
+  transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+
+.railBtn:hover {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-text);
+}
+
+.railBtnActive {
+  background: var(--sidebar-active) !important;
+  color: var(--sidebar-text) !important;
+}
+
+.railBtnActive::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.railDivider {
+  width: 26px;
+  height: 1px;
+  background: var(--sidebar-border);
+  margin: 4px 0;
+}
+
+.railBadgeDot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+}
+
+.railTooltip {
+  position: relative;
+}
+
+.railTooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  box-shadow: var(--shadow-1);
+  opacity: 0;
+  pointer-events: none;
+  z-index: var(--z-dropdown);
+  transition: opacity var(--motion-fast) ease;
+}
+
+.railTooltip:hover::after,
+.railTooltip:focus-visible::after {
+  opacity: 1;
+}
+
+.railBottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--sidebar-border);
+}

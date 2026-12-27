@@ -1,0 +1,212 @@
+.searchWrap {
+  position: relative;
+  width: clamp(176px, 22vw, 320px);
+  min-width: 160px;
+}
+
+.inputBox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  background: var(--bg-input);
+  transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+
+.inputBox:focus-within {
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.searchIcon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  height: 28px;
+  padding: 0;
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+}
+
+.clearBtn {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+}
+
+.clearBtn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-2);
+  z-index: var(--z-dropdown);
+  overflow: hidden;
+}
+
+.suggestionsScroll {
+  max-height: min(460px, calc(100vh - 140px));
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.scopeBar {
+  padding: 8px 10px 6px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+.scopeTitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.scopeGroup {
+  display: flex;
+  gap: 6px;
+}
+
+.scopeRadio {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.scopeRadioActive {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+.noMatchCompact {
+  padding: 10px 12px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  list-style: none;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  list-style: none;
+}
+
+.tinyLinkBtn {
+  font-size: 12px;
+  color: var(--accent-text);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.tinyLinkBtn:hover {
+  background: var(--accent-soft);
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 42px;
+}
+
+.optionRow[data-active="true"] {
+  background: var(--accent-soft);
+}
+
+.optionText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionTitleLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.optionTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionSub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.cmdHitBadge {
+  font-size: 12px;
+}
+
+.footerHint {
+  padding: 7px 12px;
+  border-top: 1px solid var(--border-color);
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+}

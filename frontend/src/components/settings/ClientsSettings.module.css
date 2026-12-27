@@ -1,0 +1,27 @@
+.previewBody {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.codeBox {
+  margin: 0;
+  max-height: 240px;
+}
+
+.steps {
+  margin: var(--space-3) 0 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.pathValue {
+  font-size: 13px;
+  color: var(--text-primary);
+}

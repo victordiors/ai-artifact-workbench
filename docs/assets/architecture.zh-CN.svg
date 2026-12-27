@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="AI 产物工作台架构图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#0F8A7E"/>
+    </marker>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#10292D" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      text { font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif; }
+      .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; fill: #0B7268; }
+      .title { font-size: 34px; font-weight: 700; fill: #14201F; letter-spacing: -0.5px; }
+      .subtitle { font-size: 15px; fill: #5E6D70; }
+      .card-title { font-size: 18px; font-weight: 700; fill: #14201F; }
+      .card-title-light { font-size: 20px; font-weight: 700; fill: #F2F7F6; }
+      .card-sub { font-size: 13px; fill: #5E6D70; }
+      .card-sub-light { font-size: 13px; fill: #A9C4C1; }
+      .body { font-size: 13.5px; fill: #334447; }
+      .body-light { font-size: 13.5px; fill: #DCE7E5; }
+      .small { font-size: 12px; fill: #6B7B7E; }
+      .small-light { font-size: 12px; fill: #9DB8B5; }
+      .label { font-size: 12.5px; font-weight: 700; letter-spacing: 0.6px; fill: #0B7268; }
+      .mono { font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px; fill: #0B7268; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" rx="28" fill="#F5F6F4"/>
+  <rect x="0.5" y="0.5" width="1199" height="759" rx="27.5" fill="none" stroke="#DFE5E2"/>
+
+  <circle cx="1110" cy="74" r="86" fill="#E3F3F0"/>
+  <circle cx="1110" cy="74" r="52" fill="none" stroke="#0F8A7E" stroke-opacity="0.18" stroke-width="2"/>
+
+  <text x="60" y="68" class="eyebrow">ARCHITECTURE</text>
+  <text x="60" y="112" class="title">本地优先的架构</text>
+  <text x="60" y="140" class="subtitle">一个桌面应用、一个只监听回环地址的 MCP 服务，原文件始终留在原地。</text>
+
+  <!-- 桌面界面 -->
+  <g filter="url(#cardShadow)">
+    <rect x="60" y="180" width="300" height="180" rx="18" fill="#FFFFFF" stroke="#DFE5E2"/>
+  </g>
+  <rect x="82" y="202" width="38" height="38" rx="11" fill="#E3F3F0"/>
+  <rect x="92" y="212" width="8" height="8" rx="2" fill="#0F8A7E"/>
+  <rect x="102" y="212" width="8" height="8" rx="2" fill="#0F8A7E"/>
+  <rect x="92" y="222" width="8" height="8" rx="2" fill="#0F8A7E"/>
+  <rect x="102" y="222" width="8" height="8" rx="2" fill="#5EEAD4"/>
+  <text x="132" y="215" class="card-title">桌面界面</text>
+  <text x="132" y="235" class="card-sub">React 18 · TypeScript · Wails WebView</text>
+  <text x="82" y="278" class="body">资料库、详情、运行终端、设置</text>
+  <text x="82" y="300" class="body">中英文界面 · 三套主题</text>
+  <text x="82" y="322" class="body">键盘操作与无障碍支持</text>
+  <rect x="82" y="336" width="112" height="4" rx="2" fill="#E3F3F0"/>
+
+  <!-- AI 客户端 -->
+  <g filter="url(#cardShadow)">
+    <rect x="840" y="180" width="300" height="180" rx="18" fill="#FFFFFF" stroke="#DFE5E2"/>
+  </g>
+  <rect x="862" y="202" width="38" height="38" rx="11" fill="#E3F3F0"/>
+  <path d="M874 214L882 221L874 228M882 230H890" fill="none" stroke="#0B7268" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="912" y="215" class="card-title">AI 客户端</text>
+  <text x="912" y="235" class="card-sub">Trae · Codex · 任意 MCP 客户端</text>
+  <text x="862" y="278" class="body">Streamable HTTP，仅 127.0.0.1</text>
+  <text x="862" y="300" class="body">stdio 桥接：mcp-bridge.exe</text>
+  <text x="862" y="322" class="body">12 个工具 + 工作台指南提示词</text>
+  <rect x="862" y="336" width="112" height="4" rx="2" fill="#E3F3F0"/>
+
+  <!-- 箭头 -->
+  <path d="M360 270H438" fill="none" stroke="#0F8A7E" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M840 270H762" fill="none" stroke="#0F8A7E" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="370" y="278" width="62" height="22" rx="11" fill="#F5F6F4"/>
+  <text x="401" y="293" text-anchor="middle" class="small">Wails</text>
+  <rect x="760" y="278" width="80" height="22" rx="11" fill="#F5F6F4"/>
+  <text x="800" y="293" text-anchor="middle" class="small">回环地址</text>
+
+  <!-- 核心 -->
+  <g filter="url(#cardShadow)">
+    <rect x="380" y="180" width="440" height="300" rx="22" fill="#123B3A"/>
+  </g>
+  <rect x="404" y="202" width="68" height="24" rx="12" fill="#1E4B4A"/>
+  <text x="438" y="218" text-anchor="middle" class="small-light">GO CORE</text>
+  <text x="404" y="256" class="card-title-light">工作台服务</text>
+  <text x="404" y="278" class="card-sub-light">Go 1.26 · Wails v3 · 单用户本地进程</text>
+
+  <g>
+    <rect x="404" y="300" width="188" height="44" rx="10" fill="#1B4A4A"/>
+    <text x="420" y="327" class="body-light">资料库与搜索</text>
+    <rect x="608" y="300" width="188" height="44" rx="10" fill="#1B4A4A"/>
+    <text x="624" y="327" class="body-light">运行引擎 + Job Object</text>
+    <rect x="404" y="354" width="188" height="44" rx="10" fill="#1B4A4A"/>
+    <text x="420" y="381" class="body-light">MCP 服务与鉴权</text>
+    <rect x="608" y="354" width="188" height="44" rx="10" fill="#1B4A4A"/>
+    <text x="624" y="381" class="body-light">备份、恢复与导入导出</text>
+    <rect x="404" y="408" width="188" height="44" rx="10" fill="#1B4A4A"/>
+    <text x="420" y="435" class="body-light">客户端配置合并</text>
+    <rect x="608" y="408" width="188" height="44" rx="10" fill="#1B4A4A"/>
+    <text x="624" y="435" class="body-light">Windows 系统集成</text>
+  </g>
+
+  <path d="M600 480V512" fill="none" stroke="#0F8A7E" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 本地数据 -->
+  <g filter="url(#cardShadow)">
+    <rect x="380" y="520" width="440" height="150" rx="20" fill="#FFFFFF" stroke="#DFE5E2"/>
+  </g>
+  <rect x="380" y="520" width="8" height="150" rx="4" fill="#0F8A7E"/>
+  <text x="410" y="556" class="card-title">本地数据与原文件</text>
+  <text x="410" y="578" class="card-sub">全部留在当前 Windows 机器上</text>
+  <rect x="410" y="596" width="124" height="46" rx="10" fill="#F0F2EE"/>
+  <text x="422" y="616" class="mono">workbench.db</text>
+  <text x="422" y="632" class="small">SQLite + WAL</text>
+  <rect x="546" y="596" width="116" height="46" rx="10" fill="#F0F2EE"/>
+  <text x="558" y="616" class="mono">backups/</text>
+  <text x="558" y="632" class="small">VACUUM INTO</text>
+  <rect x="674" y="596" width="122" height="46" rx="10" fill="#E3F3F0"/>
+  <text x="686" y="616" class="mono">磁盘原文件</text>
+  <text x="686" y="632" class="small">只引用，不搬移</text>
+
+  <!-- 原则 -->
+  <g>
+    <rect x="60" y="520" width="300" height="150" rx="18" fill="#FFFFFF" stroke="#DFE5E2"/>
+    <text x="82" y="552" class="label">安全边界</text>
+    <text x="82" y="580" class="body">口令存 Windows 凭据管理器</text>
+    <text x="82" y="602" class="body">回环监听 + Host/Origin 校验</text>
+    <text x="82" y="624" class="body">无遥测、无远程调用</text>
+    <text x="82" y="646" class="body">日志与导出自动脱敏</text>
+  </g>
+  <g>
+    <rect x="840" y="520" width="300" height="150" rx="18" fill="#FFFFFF" stroke="#DFE5E2"/>
+    <text x="862" y="552" class="label">数据边界</text>
+    <text x="862" y="580" class="body">只登记文件路径</text>
+    <text x="862" y="602" class="body">回收站只改记录，不删文件</text>
+    <text x="862" y="624" class="body">写入客户端配置前先备份</text>
+    <text x="862" y="646" class="body">导入前先预览变更</text>
+  </g>
+
+  <text x="60" y="722" class="small">AI 产物工作台 · v1.0.0 · Windows 10/11 x64</text>
+  <text x="1140" y="722" text-anchor="end" class="small">使用 Go、Wails 3 与 React 构建</text>
+</svg>
